@@ -1,0 +1,99 @@
+os:
+  - ubuntu-24.04
+  - ubuntu-22.04
+  - macos-15-intel
+  - macos-15
+  - macos-14
+  - windows-2025
+  - windows-2022
+toolchain:
+  - {compiler: gcc, version: 15}
+  - {compiler: gcc, version: 14}
+  - {compiler: gcc, version: 13}
+  - {compiler: intel, version: '2025.2'}
+  - {compiler: intel, version: '2025.0'}
+  - {compiler: intel, version: '2024.1'}
+  - {compiler: intel, version: '2024.0'}
+  - {compiler: intel, version: '2023.2'}
+  - {compiler: intel, version: '2023.1'}
+  - {compiler: intel, version: '2023.0'}
+  - {compiler: intel, version: '2022.2.1'}
+  - {compiler: intel, version: '2022.2'}
+  - {compiler: intel, version: '2022.1'}
+  - {compiler: intel, version: '2022.0'}
+  - {compiler: intel, version: '2021.4'}
+  - {compiler: intel, version: '2021.2'}
+  - {compiler: intel, version: '2021.1.2'}
+  - {compiler: intel, version: '2021.1'}
+  - {compiler: intel-classic, version: '2021.12'}
+  - {compiler: intel-classic, version: '2021.11'}
+  - {compiler: intel-classic, version: '2021.10'}
+  - {compiler: intel-classic, version: '2021.9'}
+  - {compiler: intel-classic, version: '2021.8'}
+  - {compiler: intel-classic, version: '2021.7.1'}
+  - {compiler: intel-classic, version: '2021.6'}
+  - {compiler: intel-classic, version: '2021.5'}
+  - {compiler: intel-classic, version: '2021.4'}
+  - {compiler: intel-classic, version: '2021.3'}
+  - {compiler: intel-classic, version: '2021.2'}
+  - {compiler: intel-classic, version: '2021.1.2'}
+  - {compiler: intel-classic, version: '2021.1'}
+  - {compiler: lfortran, version: '0.58.0'}
+  - {compiler: lfortran, version: '0.57.0'}
+  - {compiler: nvidia-hpc, version: '25.1'}
+  - {compiler: nvidia-hpc, version: '24.5'}
+  - {compiler: nvidia-hpc, version: '24.3'}
+  - {compiler: nvidia-hpc, version: '24.1'}
+  - {compiler: nvidia-hpc, version: '23.11'}
+  - {compiler: nvidia-hpc, version: '23.9'}
+  - {compiler: nvidia-hpc, version: '23.7'}
+  - {compiler: nvidia-hpc, version: '23.5'}
+  - {compiler: nvidia-hpc, version: '23.3'}
+  - {compiler: nvidia-hpc, version: '23.1'}
+  - {compiler: nvidia-hpc, version: '22.11'}
+  - {compiler: nvidia-hpc, version: '22.9'}
+  - {compiler: nvidia-hpc, version: '22.7'}
+  - {compiler: nvidia-hpc, version: '22.5'}
+  - {compiler: nvidia-hpc, version: '22.3'}
+  - {compiler: nvidia-hpc, version: '22.2'}
+  - {compiler: nvidia-hpc, version: '22.1'}
+  - {compiler: nvidia-hpc, version: '21.11'}
+  - {compiler: nvidia-hpc, version: '21.9'}
+  - {compiler: nvidia-hpc, version: '21.7'}
+  - {compiler: nvidia-hpc, version: '21.5'}
+  - {compiler: nvidia-hpc, version: '21.3'}
+  - {compiler: nvidia-hpc, version: '21.2'}
+  - {compiler: nvidia-hpc, version: '21.1'}
+  - {compiler: nvidia-hpc, version: '20.11'}
+  - {compiler: nvidia-hpc, version: '20.9'}
+  - {compiler: nvidia-hpc, version: '20.7'}
+exclude:
+  # intel-classic >= 2021.10.0 not available for mac
+  - os: macos-15-intel
+    toolchain: {compiler: intel-classic, version: 2021.12.0}
+  - os: macos-15
+    toolchain: {compiler: intel-classic, version: 2021.11.0}
+  - os: macos-14
+    toolchain: {compiler: intel-classic, version: 2021.11.0}
+  # ifx not available for mac
+  - os: macos-15
+    toolchain: {compiler: intel}
+  - os: macos-14
+    toolchain: {compiler: intel}
+  # nvidia-hpc not available for mac
+  - os: macos-15-intel
+    toolchain: {compiler: nvidia-hpc}
+  - os: macos-15
+    toolchain: {compiler: nvidia-hpc}
+  - os: macos-14
+    toolchain: {compiler: nvidia-hpc}
+  # nvidia-hpc not available for windows
+  - os: windows-2025
+    toolchain: {compiler: nvidia-hpc}
+  - os: windows-2022
+    toolchain: {compiler: nvidia-hpc}
+  # gcc 15 only available for windows (via chocolatey), macos (brew)
+  - os: ubuntu-24.04
+    toolchain: {compiler: gcc, version: 15}
+  - os: ubuntu-22.04
+    toolchain: {compiler: gcc, version: 15}
