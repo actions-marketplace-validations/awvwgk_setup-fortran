@@ -114,7 +114,7 @@ jobs:
 
       - name: Upload compatibility report
         if: needs.options.outputs.mode == 'report'
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: compat-${{ matrix.os }}-${{ matrix.toolchain.compiler }}-${{ matrix.toolchain.version }}
           path: compat/*.csv
@@ -143,7 +143,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Download reports
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v7
         with:
           pattern: compat-*
           path: compat
@@ -161,7 +161,7 @@ jobs:
           cat compat.md
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: compat
           path: |
